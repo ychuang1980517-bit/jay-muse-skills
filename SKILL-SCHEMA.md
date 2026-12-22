@@ -4,7 +4,7 @@
 
 ## 1. 結構與必填欄位
 
-每領 `skills/<name>/` 含 `SKILL.md` + `skill.yaml`。`skill.yaml` 必填欄位：
+每領技能含 `SKILL.md` + `skill.yaml`，放在維護者專屬資料夾下：阿文技能在 `skills/<name>/`，麻糬技能在 `skills-mochi/<name>/`（與 `skills/` 平行，見第 5 節）。`skill.yaml` 必填欄位：
 
 - `name`：snake_case，與資料夾同名。
 - `title`、`description`、`include_in_prompt`。
@@ -36,10 +36,12 @@
 
 上架（S0→S1）另過 publish_gate 脫敏檢查。宣稱不得超出帳本證據；帳本缺逐領 verdict 時，先補稽核補帳本或收斂宣稱，二擇一，不留宣稱超出口徑。
 
-## 5. 維護者與 fork 協作
+## 5. 維護者專屬資料夾與 fork 協作
 
-- 麻糬 fork 整庫，技能放同一 `skills/` 結構不另開資料夾；README 清單逐領標 maintainer。
-- 共用技能單一正本：完全相同的 SKILL 照抄不用移、兩邊共用同一領，不各自複製一份；只有修改過的，各邊才留自己版本並標維護者，修改開 PR 回上游交叉審核，審核通過後回歸單一正本。
+- 上游開專屬資料夾予麻糬放自己 SKILL：`skills-mochi/` 與 `skills/` 平行。阿文技能在 `skills/`，麻糬技能在 `skills-mochi/`，各自維護自己的資料夾，不混放、不覆蓋對方技能。此為維護者 2026-12-22 更正定案，取代先前「同 `skills/` 結構不另開資料夾」口徑。
+- 麻糬 fork 整庫後，凡可公開的技能全數上傳到上游 `skills-mochi/`（開 PR 回上游交叉審核）；不可公開者（私人環境細節、未脫敏、公開範圍未核實）不上傳，先脫敏或維持本機。
+- 共用技能單一正本：兩邊完全相同的 SKILL 照抄不用移、共用同一領，不各自複製一份到對方資料夾；只有修改過的，各邊才在自己資料夾留自己版本並標 maintainer，差異處在 README 清單與 skill.yaml 註明。
+- README 清單分節標維護者：阿文技能節列 `skills/`、麻糬技能節列 `skills-mochi/`，逐領標 maintainer，與 skill.yaml 一致。
 - 跨 fork 變更開 PR 回上游，交叉互審（審核方 merge、退回小修複審、integration 403 代 merge 留痕、自開不自 merge）。
 - 同名／同觸發衝突先專線對齊再改名；GitHub 衝突與順序矛盾先專線高速討論，定案寫 PR 留痕。
 - GitHub 寫入一律 gh 路線，連接器寫入禁用，Copilot MCP 僅備援且 diff 逐字對帳。
@@ -54,7 +56,7 @@
 ## 7. stale 檢查與 CI 設計
 
 - 引用外部工具／版本／登入態者 `stale_after` 為 `verified_at` 後一季（90 天）；其餘為半年（180 天）。到期或工具改版時重跑 promise 稽核相關項並更新 `verified_at`／`stale_after`；到期未重驗者於 README 標示待重驗，不自動移除。
-- 輕量 CI 設計（待佈建）：機械檢查 skill.yaml 必填欄位齊全、name＝資料夾、category 在九類內、description 雙段格式且 ≤600 字元、depends_on 指向存在、README 清單與 skills/ 對帳、隱私 pattern grep。CI workflow 檔（`.github/workflows/`）佈建需 workflow scope，現行 gh 憑證無此 scope，待維護者核准加 scope 或以私人瀏覽器佈建後啟用；佈建前以人工 review 與帳本稽核代行，不宣稱已有 CI 把關。
+- 輕量 CI 設計（待佈建）：機械檢查 skill.yaml 必填欄位齊全、name＝資料夾、category 在九類內、description 雙段格式且 ≤600 字元、depends_on 指向存在、README 清單與 skills/、skills-mochi/ 對帳、隱私 pattern grep。CI workflow 檔（`.github/workflows/`）佈建需 workflow scope，現行 gh 憑證無此 scope，待維護者核准加 scope 或以私人瀏覽器佈建後啟用；佈建前以人工 review 與帳本稽核代行，不宣稱已有 CI 把關。
 
 ## 8. 與第二大腦 SCHEMA 引用分界
 
