@@ -1,6 +1,6 @@
 # jay-muse-skills — Muse 雲端自訂 SKILL 包
 
-這是 2026-12-11 起陸續做好的 31 領 Muse 雲端自訂 SKILL，公開予其他 Muse 使用者用。逐領攏是輕量改寫版，Muse 格式，經過觸發驗證、skill_promise_audit 承諾稽核 kap skill_security_audit 安全掃描。
+這是 2026-12-11 起陸續做好的 31 領 Muse 雲端自訂 SKILL，公開予其他 Muse 使用者用。逐領攏是輕量改寫版，Muse 格式，經過觸發驗證、skill_promise_audit 承諾稽核 kap skill_security_audit 安全掃描（逐領 verdict 見稽核帳本，含 2026-12-22 第一批 security 補掃描）。技能庫專屬規範見 `SKILL-SCHEMA.md`（必填欄位、category 九類、S0／S1／S2 分級、stale 逐季／半年）；逐領 `skill.yaml` 已登記 maintainer／version／verified_at／stale_after／depends_on。
 
 ## 按怎裝
 
@@ -84,7 +84,7 @@ SKILL 相關六領是一循環：做、拆、驗門檻、學失敗、有評分�
 - L0／L1／L2 條目分級、fact_level F1–F4／FU、publishable 硬門檻：技能上架門檻是 promise＋security 稽核佮 publish_gate，毋套條目分級。
 - wikilink 雙向連結、index 條目清單：技能庫清單是本 README 佮 `skills/` 目錄，交棒引用用 skill 名，毋做 wikilink。
 - 主文／編者思考／附錄三層、留言精華三層：技能文件照 SKILL.md 程序結構寫，毋套條目三層。
-- frontmatter 最小集（sources／reviewed／stale_after 等）：技能用 `skill.yaml`（name／title／description）做觸發佮登記，過時檢查靠稽核帳本佮定期 review。
+- frontmatter 最小集（sources／reviewed 等）：技能用 `skill.yaml`（必填欄位見 `SKILL-SCHEMA.md`）做觸發佮登記，過時檢查靠 `stale_after`（外部工具引用逐季、其餘半年）佮稽核帳本。
 
 ## 環境前提，愛先確認
 
