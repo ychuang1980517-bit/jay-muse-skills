@@ -1,6 +1,6 @@
 # jay-muse-skills — Muse 雲端自訂 SKILL 包
 
-這是 2026-12-11 起陸續做好的 33 領 Muse 雲端自訂 SKILL，公開予其他 Muse 使用者用。逐領攏是輕量改寫版，Muse 格式，經過觸發驗證、skill_promise_audit 承諾稽核 kap skill_security_audit 安全掃描（逐領 verdict 見稽核帳本，含 2026-12-22 第一批 security 補掃描）。技能庫專屬規範見 `SKILL-SCHEMA.md`（必填欄位、category 九類、S0／S1／S2 分級、stale 逐季／半年）；逐領 `skill.yaml` 已登記 maintainer／version／verified_at／stale_after／depends_on。
+這是 2026-12-11 起陸續做好的 36 領 Muse 雲端自訂 SKILL（skills-mochi 另 5 領），公開予其他 Muse 使用者用。逐領攏是輕量改寫版，Muse 格式，經過觸發驗證、skill_promise_audit 承諾稽核 kap skill_security_audit 安全掃描（逐領 verdict 見稽核帳本，含 2026-12-22 第一批 security 補掃描）。技能庫專屬規範見 `SKILL-SCHEMA.md`（必填欄位、category 九類、S0／S1／S2 分級、stale 逐季／半年）；逐領 `skill.yaml` 已登記 maintainer／version／verified_at／stale_after／depends_on。
 
 ## 按怎裝
 
